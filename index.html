@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Политика конфиденциальности — Break Reminder</title>
+  <style>
+    :root { color-scheme: light dark; --fg:#1a1f20; --muted:#5a6b6b; --accent:#0f9e91; --border:#d4e4e4; --bg:#f6fbfb; --surface:#fff; }
+    @media (prefers-color-scheme: dark) { :root { --fg:#f1f5f5; --muted:#9db2b2; --accent:#2ee6d0; --border:#283235; --bg:#0b0d0e; --surface:#14191b; } }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:760px; margin:0 auto; padding:48px 24px 80px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:32px; }
+    h1 { font-size:28px; margin:0; }
+    h2 { font-size:20px; margin:32px 0 10px; }
+    p, li { color:var(--fg); }
+    .muted { color:var(--muted); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px 24px; margin:16px 0; }
+    .langs a { margin-left:12px; color:var(--accent); text-decoration:none; font-size:14px; }
+    .langs a:hover { text-decoration:underline; }
+    ul { padding-left:22px; }
+    code { background:var(--surface); border:1px solid var(--border); border-radius:5px; padding:1px 5px; font-size:90%; }
+    footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:14px; }
+    [lang] { display:none; }
+    [lang].active { display:block; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Break Reminder</h1>
+    <nav class="langs">
+      <a href="#" onclick="show('ru');return false">Русский</a>
+      <a href="#" onclick="show('en');return false">English</a>
+    </nav>
+  </header>
+
+  <section lang="ru" class="active">
+    <p class="muted">Политика конфиденциальности · Действует с 17 декабря 2026 г.</p>
+
+    <div class="card">
+      <strong>Кратко:</strong> расширение не собирает, не передаёт и не хранит персональные данные пользователей. Все настройки остаются в браузере пользователя.
+    </div>
+
+    <h2>1. О расширении</h2>
+    <p>«Break Reminder: таймер работы и отдыха» — расширение для Google Chrome, которое напоминает делать перерывы. Оно показывает окно с таймером, воспроизводит короткий звуковой сигнал и предлагает советы для отдыха.</p>
+
+    <h2>2. Какие данные мы собираем</h2>
+    <p>Мы не собираем никаких пользовательских данных. Расширение не запрашивает имя, адрес электронной почты, местоположение, данные о платежах, историю поиска, содержимое веб-страниц или данные о действиях пользователя.</p>
+    <p>Мы не используем аналитику, рекламные SDK, сторонние сервисы и не отправляем сетевые запросы.</p>
+
+    <h2>3. Локальное хранение</h2>
+    <p>Для работы расширения используется только локальное хранилище браузера <code>chrome.storage.local</code>. Там сохраняются:</p>
+    <ul>
+      <li>длительность работы и отдыха;</li>
+      <li>выбранный язык интерфейса и тема оформления;</li>
+      <li>состояние таймера и флаг автозапуска;</li>
+      <li>идентификатор открытого окна напоминания (в <code>chrome.storage.session</code>, очищается при закрытии браузера).</li>
+    </ul>
+    <p>Эти сведения не покидают устройство пользователя и не доступны разработчику.</p>
+
+    <h2>4. Использование разрешений</h2>
+    <ul>
+      <li><code>storage</code> — сохранение перечисленных выше настроек;</li>
+      <li><code>alarms</code> — отсчёт времени и срабатывание напоминаний, даже когда поп-ап закрыт;</li>
+      <li><code>offscreen</code> — воспроизведение короткого звука через скрытый документ с причиной <code>AUDIO_PLAYBACK</code>.</li>
+    </ul>
+    <p>Расширение не подключается к веб-страницам и не имеет доступа к их содержимому.</p>
+
+    <h2>5. Передача данных третьим лицам</h2>
+    <p>Данные никому не передаются. Расширение не содержит интеграций со сторонними сервисами.</p>
+
+    <h2>6. Безопасность</h2>
+    <p>Поскольку расширение не собирает и не передаёт данные, дополнительных мер по их защите не требуется. Исходный код открыт и доступен для проверки в этом репозитории.</p>
+
+    <h2>7. Изменения политики</h2>
+    <p>Если в будущем функциональность расширения изменится и потребует обработки данных, эта политика будет обновлена до выпуска соответствующей версии.</p>
+
+    <h2>8. Связь</h2>
+    <p>Вопросы и замечания: раздел Issues в репозитории расширения.</p>
+
+    <footer>Последнее обновление: 17 декабря 2026 г.</footer>
+  </section>
+
+  <section lang="en">
+    <p class="muted">Privacy Policy · Effective December 17, 2026</p>
+
+    <div class="card">
+      <strong>In short:</strong> the extension does not collect, transmit, or store any personal user data. All settings stay in the user's browser.
+    </div>
+
+    <h2>1. About the extension</h2>
+    <p>Break Reminder is a Google Chrome extension that reminds you to take breaks. It shows a window with a countdown timer, plays a short chime, and suggests simple break activities.</p>
+
+    <h2>2. Data we collect</h2>
+    <p>We do not collect any user data. The extension does not ask for your name, email address, location, payment details, browsing history, website content, or user activity data.</p>
+    <p>We do not use analytics, advertising SDKs, third-party services, or any network requests.</p>
+
+    <h2>3. Local storage</h2>
+    <p>The only storage used is the browser's local storage <code>chrome.storage.local</code>. It contains:</p>
+    <ul>
+      <li>work and rest durations;</li>
+      <li>selected interface language and theme;</li>
+      <li>timer state and autostart flag;</li>
+      <li>the ID of the open reminder window in <code>chrome.storage.session</code> (cleared when the browser closes).</li>
+    </ul>
+    <p>This information never leaves your device and is not accessible to the developer.</p>
+
+    <h2>4. Permissions</h2>
+    <ul>
+      <li><code>storage</code> — saves the settings listed above;</li>
+      <li><code>alarms</code> — tracks time and triggers reminders even when the popup is closed;</li>
+      <li><code>offscreen</code> — plays a short chime in a hidden document with the <code>AUDIO_PLAYBACK</code> reason.</li>
+    </ul>
+    <p>The extension does not inject scripts into websites and cannot access web page content.</p>
+
+    <h2>5. Sharing with third parties</h2>
+    <p>No data is shared. The extension contains no third-party integrations.</p>
+
+    <h2>6. Security</h2>
+    <p>Since no data is collected or transmitted, no additional data protection measures are required. The source code is public and available for review in this repository.</p>
+
+    <h2>7. Changes</h2>
+    <p>If future functionality requires processing user data, this policy will be updated before the corresponding version is released.</p>
+
+    <h2>8. Contact</h2>
+    <p>Questions and feedback: the Issues section of this repository.</p>
+
+    <footer>Last updated: December 17, 2026</footer>
+  </section>
+</main>
+
+<script>
+  function show(lang) {
+    document.querySelectorAll("[lang]").forEach(function (el) {
+      el.classList.toggle("active", el.getAttribute("lang") === lang);
+    });
+    document.documentElement.lang = lang;
+  }
+  show("ru");
+</script>
+</body>
+</html>
