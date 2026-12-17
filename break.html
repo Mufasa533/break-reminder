@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Перерыв</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    html, body { height: 100%; }
+    body { display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; position: relative; overflow: hidden; }
+    main { width: 100%; max-width: 360px; }
+    .logo { width: 56px; height: 56px; border-radius: 14px; margin: 0 auto 18px; display: block; }
+    h1 { font-size: 26px; margin: 0 0 8px; letter-spacing: .01em; }
+    p { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+    .big { width: 100%; padding: 15px; font-size: 18px; border-radius: 14px; }
+    .ghost { background: transparent; }
+    .stack { display: grid; gap: 10px; }
+    section[hidden] { display: none; }
+    .ring { position: relative; width: 210px; height: 210px; margin: 0 auto 20px; }
+    .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring circle { fill: none; stroke-width: 10; }
+    .ring .track { stroke: var(--track); }
+    .ring .arc { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .5s linear; }
+    .ring .time { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .tip { min-height: 74px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 14px 16px; text-align: left; font-size: 15px; margin-bottom: 6px; animation: pop .45s ease; }
+    .tip small { display: block; color: var(--accent-text); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .link { background: none; border: 0; color: var(--accent-text); padding: 6px; margin-bottom: 12px; font-size: 14px; }
+    .link:hover { text-decoration: underline; }
+    #ver { position: absolute; bottom: 8px; right: 12px; font-size: 10px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="icons/icon128.png" alt="">
+
+    <section id="viewDue" hidden>
+      <h1 data-i18n="title.due">Пора отдохнуть</h1>
+      <p id="dueText"></p>
+      <div class="stack">
+        <button id="startRest" class="btn primary big" data-i18n="btn.startRest">Начать отдыхать</button>
+        <button id="later" class="btn ghost" data-i18n="btn.later">Позже (5 мин)</button>
+      </div>
+    </section>
+
+    <section id="viewRest" hidden>
+      <div class="ring">
+        <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="54"></circle><circle class="arc" id="arc" cx="60" cy="60" r="54"></circle></svg>
+        <div class="time" id="restTime">00:00</div>
+      </div>
+      <div class="tip" id="tip"></div>
+      <button id="anotherTip" class="link" data-i18n="btn.anotherTip">Ещё идея</button>
+      <button id="interrupt" class="btn ghost wide" data-i18n="btn.interruptRest">Прервать</button>
+    </section>
+
+    <section id="viewDone" hidden>
+      <h1 data-i18n="title.done">Отдых окончен</h1>
+      <p data-i18n="done.text">Спасибо, что сделали перерыв. Пора возвращаться к делам.</p>
+      <button id="resume" class="btn primary big" data-i18n="btn.toWork">К работе</button>
+    </section>
+  </main>
+  <span id="ver"></span>
+
+  <script src="i18n.js"></script>
+  <script src="util.js"></script>
+  <script src="tips.js"></script>
+  <script src="chime.js"></script>
+  <script src="theme.js"></script>
+  <script src="break.js"></script>
+</body>
+</html>

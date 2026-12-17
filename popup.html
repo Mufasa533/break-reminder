@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    body { width: 340px; padding: 14px 16px 16px; position: relative; }
+    header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    header img { width: 24px; height: 24px; border-radius: 6px; }
+    header b { font-size: 16px; letter-spacing: .01em; }
+    #ver { position: absolute; top: 6px; right: 10px; font-size: 10px; color: var(--muted); }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+    .master { padding: 8px 0 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px; font-weight: 600; font-size: 15px; }
+    body.off #body { opacity: .38; pointer-events: none; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+    #statusLabel { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+    #statusTime { font-size: 34px; font-weight: 700; letter-spacing: .02em; margin: 2px 0 8px; font-variant-numeric: tabular-nums; }
+    #statusTime.small { font-size: 20px; margin-top: 6px; }
+    .bar { height: 6px; background: var(--track); border-radius: 6px; overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 6px; transition: width .4s linear; }
+    #main { margin-bottom: 14px; }
+
+    h3 { font-size: 12px; font-weight: 600; margin: 14px 0 7px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+    .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .chips button { padding: 8px 0; border: 1px solid var(--border); background: var(--surface); border-radius: 9px; font-size: 13px; }
+    .chips button:hover { border-color: var(--accent); }
+    .chips button.on { background: var(--accent); color: var(--accent-fg); border-color: transparent; font-weight: 700; }
+    .custom { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .custom input { width: 90px; padding: 7px 9px; font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+    .custom input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .custom input.bad { outline: 2px solid #e5484d; border-color: transparent; }
+    .custom span { color: var(--muted); }
+    #lockHint { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+    .auto { margin-top: 14px; }
+    #settings.locked .chips, #settings.locked .custom { opacity: .45; pointer-events: none; }
+
+    .seg { display: flex; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; margin-top: 16px; }
+    .seg button { flex: 1; padding: 7px 0; border: 0; background: var(--surface); }
+    .seg button + button { border-left: 1px solid var(--border); }
+    .seg button.on { background: var(--accent); color: var(--accent-fg); font-weight: 700; }
+    .lang-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+    .lang-row h3 { margin: 0; }
+    #lang { padding: 6px 8px; font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+    #lang:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  </style>
+</head>
+<body>
+  <span id="ver"></span>
+  <header><img src="icons/icon48.png" alt=""><b data-i18n="appName">Перерыв</b></header>
+
+  <label class="row master">
+    <span id="powerText">Расширение включено</span>
+    <span class="switch"><input type="checkbox" id="power"><span class="slider"></span></span>
+  </label>
+
+  <div id="body">
+    <section class="card">
+      <div id="statusLabel"></div>
+      <div id="statusTime"></div>
+      <div class="bar"><i id="bar"></i></div>
+    </section>
+    <button id="main" class="btn primary wide"></button>
+
+    <div id="settings">
+      <h3 data-i18n="section.work">Время работы</h3>
+      <div class="chips" id="workChips">
+        <button data-v="30" data-i18n="chip.work30">30 мин</button><button data-v="60" data-i18n="chip.work60">1 час</button>
+        <button data-v="90" data-i18n="chip.work90">1,5 часа</button><button data-v="custom" data-i18n="chip.custom">Своё</button>
+      </div>
+      <div class="custom" id="workCustom" hidden><input type="number" id="workInput" min="1" max="600" inputmode="numeric"><span data-i18n="hint.min600">мин (от 1 до 600)</span></div>
+
+      <h3 data-i18n="section.rest">Время отдыха</h3>
+      <div class="chips" id="restChips">
+        <button data-v="5" data-i18n="chip.rest5">5 мин</button><button data-v="10" data-i18n="chip.rest10">10 мин</button>
+        <button data-v="15" data-i18n="chip.rest15">15 мин</button><button data-v="custom" data-i18n="chip.custom">Своё</button>
+      </div>
+      <div class="custom" id="restCustom" hidden><input type="number" id="restInput" min="1" max="120" inputmode="numeric"><span data-i18n="hint.min120">мин (от 1 до 120)</span></div>
+
+      <label class="row auto">
+        <span data-i18n="autostart">Запускать при старте браузера</span>
+        <span class="switch"><input type="checkbox" id="autostart"><span class="slider"></span></span>
+      </label>
+
+      <div class="lang-row">
+        <h3 data-i18n="section.language">Язык</h3>
+        <select id="lang" data-i18n-title="section.language">
+          <option value="ru">Русский</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </div>
+
+      <p id="lockHint" hidden data-i18n="lockHint">Чтобы изменить время, остановите таймер.</p>
+    </div>
+
+    <div class="seg" id="themeSeg">
+      <button data-t="dark" data-i18n="theme.dark">Тёмная тема</button><button data-t="light" data-i18n="theme.light">Светлая тема</button>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="util.js"></script>
+  <script src="theme.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
